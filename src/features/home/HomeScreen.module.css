@@ -1,0 +1,49 @@
+.hello {
+  margin: var(--s-3) 0 var(--s-4);
+}
+.hello h1 {
+  font-size: var(--fs-xl);
+}
+.hello p {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
+}
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  background: #eeece6;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink-2);
+}
+.count {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-green);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.demo {
+  margin-top: var(--s-6);
+}

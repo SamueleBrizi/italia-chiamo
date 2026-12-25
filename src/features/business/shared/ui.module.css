@@ -1,0 +1,78 @@
+/* Stili condivisi dall'area aziende (form e blocchi ricorrenti). */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.field > label,
+.field > legend {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  padding: 0;
+}
+.field > legend {
+  margin-bottom: 6px;
+}
+.input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--c-line-strong);
+  background: var(--c-paper);
+  font-size: var(--fs-md);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--c-green);
+  box-shadow: 0 0 0 4px var(--c-green-soft);
+}
+.input[aria-invalid='true'] {
+  border-color: var(--c-red);
+}
+textarea.input {
+  resize: vertical;
+}
+.err {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--c-red-dark);
+}
+.help {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+}
+@media (min-width: 420px) {
+  .row2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.sectionTitle {
+  font-size: var(--fs-md);
+  margin: var(--s-6) 0 var(--s-3);
+}
+.lead {
+  color: var(--c-ink-2);
+  font-size: var(--fs-sm);
+  margin: var(--s-2) 0 var(--s-5);
+  text-align: center;
+}

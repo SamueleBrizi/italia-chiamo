@@ -1,0 +1,87 @@
+.page {
+  position: relative;
+  min-height: 100dvh;
+  max-width: var(--app-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #2a4a2f;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Logo e slogan nella parte alta (cielo) */
+.top {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-top) + clamp(56px, 10vh, 96px)) var(--s-5) 0;
+  animation: fade-up var(--t-slow) var(--ease) both;
+}
+
+.slogan {
+  margin-top: var(--s-5);
+  text-align: center;
+  font-size: clamp(1.55rem, 7vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+  color: #1f2a33;
+}
+
+/* Pulsanti sul primo piano scuro */
+.bottom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: 0 var(--s-6) calc(var(--s-5) + var(--safe-bottom));
+  animation: fade-up var(--t-slow) var(--ease) 120ms both;
+}
+
+.login,
+.register {
+  min-height: 54px;
+  border-radius: 16px;
+  font-size: 1.1rem;
+}
+.login {
+  background: #0b6e4b;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+.register {
+  background: #fff;
+  border: 0;
+  color: var(--c-green-dark);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.free {
+  margin-top: 2px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.guest {
+  align-self: center;
+  min-height: 40px;
+  padding: 0 var(--s-3);
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

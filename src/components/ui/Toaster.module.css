@@ -1,0 +1,28 @@
+.region {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
+  transform: translateX(-50%);
+  width: min(92vw, 440px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  z-index: 60;
+  pointer-events: none;
+}
+.toast {
+  padding: 14px 18px;
+  border-radius: var(--r-md);
+  background: var(--c-ink);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  box-shadow: var(--shadow-2);
+  animation: fade-up var(--t-med) var(--ease) both;
+}
+.success {
+  background: var(--c-green-dark);
+}
+.error {
+  background: var(--c-red-dark);
+}

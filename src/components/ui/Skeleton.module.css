@@ -1,0 +1,13 @@
+.sk {
+  background: linear-gradient(90deg, #ece9e2 0%, #f5f3ee 50%, #ece9e2 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s ease-in-out infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

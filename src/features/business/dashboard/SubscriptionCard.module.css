@@ -1,0 +1,46 @@
+.card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-paper);
+  box-shadow: var(--shadow-1);
+  text-align: left;
+  color: var(--c-ink);
+}
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--c-gold-soft);
+  color: #8a6212;
+}
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.body small {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-2);
+}
+.attivo .icon {
+  background: var(--c-green-soft);
+  color: var(--c-green);
+}
+.scaduto {
+  border-color: #efc2c6;
+  background: #fff6f6;
+}
+.scaduto .icon {
+  background: var(--c-red-soft);
+  color: var(--c-red-dark);
+}

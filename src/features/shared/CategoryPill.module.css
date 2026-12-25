@@ -1,0 +1,24 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  background: var(--c-green-soft);
+  color: var(--c-green-dark);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.gen {
+  background: var(--c-purple-soft);
+  color: var(--c-purple);
+}
+.route {
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}

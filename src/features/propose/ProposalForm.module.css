@@ -1,0 +1,103 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.field label,
+.field legend {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  padding: 0;
+  margin-bottom: 8px;
+}
+.field label {
+  margin-bottom: 0;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--c-line-strong);
+  background: var(--c-white);
+  font-size: var(--fs-md);
+  resize: vertical;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--c-green);
+  box-shadow: 0 0 0 4px var(--c-green-soft);
+}
+.field [aria-invalid='true'] {
+  border-color: var(--c-red);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+}
+@media (min-width: 420px) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.help {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+.help > span:last-child {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.over {
+  color: var(--c-red);
+  font-weight: 700;
+}
+.err {
+  font-size: var(--fs-xs);
+  color: var(--c-red-dark);
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.opt {
+  font-weight: 400;
+  color: var(--c-muted);
+}
+.note {
+  margin-top: -6px;
+  margin-bottom: 4px;
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+.wrap {
+  margin-top: var(--s-5);
+}
+.big {
+  font-size: var(--fs-md) !important;
+  font-weight: 700 !important;
+}

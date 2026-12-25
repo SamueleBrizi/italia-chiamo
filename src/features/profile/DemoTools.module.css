@@ -1,0 +1,45 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s-3);
+  border-style: dashed;
+  border-color: #e2c67f;
+  background: #fffdf7;
+}
+.card > p {
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+}
+.card > span {
+  align-self: flex-start;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+}
+.row button {
+  padding: 0 var(--s-3);
+}
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-red-soft);
+  font-size: var(--fs-sm);
+}
+.group {
+  margin-top: var(--s-2);
+  font-size: var(--fs-xs) !important;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a5a14 !important;
+}
+.hint {
+  font-size: var(--fs-xs) !important;
+  color: var(--c-muted) !important;
+}

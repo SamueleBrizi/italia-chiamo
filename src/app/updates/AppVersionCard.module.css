@@ -1,0 +1,31 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+.row > span {
+  display: flex;
+  flex-direction: column;
+}
+.row small {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+.ok {
+  font-size: var(--fs-sm);
+  color: var(--c-green-dark);
+}
+.err {
+  font-size: var(--fs-sm);
+  color: var(--c-red-dark);
+}
+.note {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}

@@ -1,0 +1,39 @@
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.word {
+  font-family: var(--f-logo);
+  font-weight: 800;
+  color: var(--c-ink);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.inline .word {
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+.inline .swoosh {
+  margin-top: 1px;
+}
+
+.stacked .word {
+  font-size: clamp(3.2rem, 16.5vw, 4rem);
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  color: #1a1a1a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.stacked .swoosh {
+  margin-top: 10px;
+  width: min(78vw, 290px);
+  height: auto;
+}
+
+.swoosh {
+  display: block;
+}

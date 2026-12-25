@@ -1,0 +1,73 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.panel {
+  margin-top: var(--s-4);
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+}
+.total b {
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardTitle {
+  font-size: var(--fs-md);
+  margin-bottom: var(--s-4);
+}
+
+.few {
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  width: 100%;
+  margin-top: var(--s-5);
+  padding: 12px 14px;
+  border: 1px dashed var(--c-green);
+  border-radius: var(--r-md);
+  background: var(--c-green-tint);
+  color: var(--c-green-dark);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+.disclaimer {
+  display: flex;
+  gap: 10px;
+  margin-top: var(--s-5);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  color: var(--c-muted);
+}
+.disclaimer svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.demo {
+  margin-top: var(--s-4);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+}

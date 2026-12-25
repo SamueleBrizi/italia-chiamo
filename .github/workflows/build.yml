@@ -1,0 +1,79 @@
+name: Compila Italia Chiamò
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Installa le dipendenze
+        run: npm ci --no-audit --no-fund
+
+      - name: Test (controllo tipi + regole dell'app)
+        run: |
+          npx tsc -p .
+          npx vitest run
+
+      - name: Crea l'app web
+        run: npm run build
+
+      - name: Copia l'app dentro l'APK e prepara il pacchetto di aggiornamento
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          W=android/app/src/main/assets/web
+          rm -rf $W && mkdir -p $W
+          cp -r dist/. $W/
+          rm -f $W/sw.js
+          node tools/writeVersion.mjs $W ${{ github.run_number }} "$COMMIT_MSG"
+          cp $W/version.json version.json
+          (cd $W && zip -qr "$GITHUB_WORKSPACE/web.zip" .)
+          ls -R $W | head -30
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Compila l'APK
+        run: gradle -p android assembleRelease --no-daemon --stacktrace
+
+      - name: Prepara il file
+        run: cp android/app/build/outputs/apk/release/app-release.apk ItaliaChiamo.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ItaliaChiamo-apk
+          path: ItaliaChiamo.apk
+
+      - name: Pubblica in Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Italia Chiamò 1.0.${{ github.run_number }}
+          body: |
+            Scarica **ItaliaChiamo.apk** qui sotto e installalo sul telefono (solo la prima volta).
+            Le modifiche successive arrivano dentro l'app: compare «Nuova versione disponibile → Aggiorna».
+            Serve un nuovo APK solo se cambia la parte Android: in quel caso l'app te lo dice.
+          make_latest: true
+          files: |
+            ItaliaChiamo.apk
+            web.zip
+            version.json
