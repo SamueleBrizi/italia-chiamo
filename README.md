@@ -10,10 +10,14 @@ Nessuna chiamata a servizi di intelligenza artificiale: l'app non consuma credit
 1. Vai su **Releases** del repository e scarica `ItaliaChiamo.apk` (solo la prima volta). Installalo sul telefono
    (Android chiede di consentire l'installazione da questa fonte).
 2. Ogni modifica caricata su GitHub (`main`) viene compilata da GitHub Actions in pochi minuti.
-3. All'apertura, o tornando nell'app, compare **«Nuova versione disponibile → Aggiorna»**: un tocco e l'app si aggiorna,
-   senza riscaricare l'APK. Dati, voti e livello restano. Anche da Profilo → App → «Controlla».
+3. L'app **si aggiorna da sola**: all'apertura (o tornando nell'app) scarica la versione nuova e si ricarica,
+   senza riscaricare l'APK e senza toccare nulla. Non si ricarica mai mentre la stai usando da tempo: in quel caso
+   l'aggiornamento parte la volta successiva (regola in `src/app/updates/autoUpdatePolicy.ts`). Dati, voti e livello restano.
 4. Solo se cambia la parte Android (cartella `android/`) va aumentato il numero in `android/shell-version.txt`:
-   l'app allora propone di scaricare il nuovo APK, che si installa sopra quello vecchio.
+   l'app allora propone di scaricare il nuovo APK (pulsante «Scarica»), che si installa sopra quello vecchio.
+   Anche l'icona fa parte dell'APK: per vederla cambiata serve il nuovo APK.
+
+Icona: tricolore con fumetto, generata da `tools/makeAndroidIcons.py` (Android e web).
 
 Come funziona: l'APK contiene l'app web (funziona anche offline) e scarica `version.json` e `web.zip`
 dall'ultima Release. Codice: `android/app/src/main/java/it/samuele/italiachiamo/` (Updater, UpdateBridge, MainActivity)

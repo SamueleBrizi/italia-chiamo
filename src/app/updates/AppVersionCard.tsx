@@ -17,8 +17,8 @@ export function AppVersionCard() {
           <b>Versione dell’app</b>
           <small>{version}</small>
         </span>
-        {isApp && state.status === 'available' ? (
-          <Button onClick={install}>{state.needsNewApk ? 'Scarica' : 'Aggiorna'}</Button>
+        {isApp && state.status === 'available' && state.needsNewApk ? (
+          <Button onClick={install}>Scarica</Button>
         ) : isApp ? (
           <Button variant="secondary" onClick={check} loading={state.status === 'checking' || state.status === 'installing'}>
             Controlla
@@ -27,7 +27,7 @@ export function AppVersionCard() {
       </div>
       {state.status === 'up-to-date' && <p className={styles.ok}>Hai già l’ultima versione.</p>}
       {state.status === 'error' && <p className={styles.err}>Aggiornamento non riuscito: {state.message}. Riprova più tardi.</p>}
-      {!isApp && <p className={styles.note}>Nell’app Android gli aggiornamenti arrivano da soli: basta toccare «Aggiorna».</p>}
+      <p className={styles.note}>Gli aggiornamenti si installano da soli quando apri l’app.</p>
     </Card>
   );
 }

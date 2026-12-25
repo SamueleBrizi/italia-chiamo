@@ -1,10 +1,16 @@
+import { useState } from 'react';
 import { Icon } from '@/components/ui/Icon';
 import { useUpdates } from './UpdateContext';
 import styles from './UpdateBanner.module.css';
 
-/** Avviso "Nuova versione disponibile — Aggiorna", come nelle app normali. */
+/**
+ * Avvisi di aggiornamento:
+ * - durante l'aggiornamento automatico: "Aggiornamento in corso…" con barra;
+ * - solo se serve un nuovo APK (cambiata la parte Android): "Scarica la nuova versione".
+ */
 export function UpdateBanner() {
-  const { state, install, dismissed, dismiss } = useUpdates();
+  const { state, install } = useUpdates();
+  const [hidden, setHidden] = useState(false);
 
   if (state.status === 'installing') {
     return (
@@ -24,23 +30,23 @@ export function UpdateBanner() {
     );
   }
 
-  if (state.status !== 'available' || dismissed) return null;
+  if (state.status !== 'available' || !state.needsNewApk || hidden) return null;
 
   return (
-    <div className={styles.wrap} role="dialog" aria-label="Aggiornamento disponibile">
+    <div className={styles.wrap} role="dialog" aria-label="Nuova versione dell'app">
       <div className={styles.card}>
         <span className={styles.icon}>
           <Icon name="sparkle" size={22} />
         </span>
         <div className={styles.body}>
-          <b>Nuova versione disponibile</b>
-          <small>{state.needsNewApk ? 'Questa versione richiede di scaricare la nuova app.' : state.notes || 'Miglioramenti e correzioni.'}</small>
+          <b>Nuova versione dell’app</b>
+          <small>{state.notes || 'Scarica e installa la nuova versione: i tuoi dati restano.'}</small>
         </div>
         <div className={styles.actions}>
           <button type="button" className={styles.primary} onClick={install}>
-            {state.needsNewApk ? 'Scarica' : 'Aggiorna'}
+            Scarica
           </button>
-          <button type="button" className={styles.later} onClick={dismiss}>
+          <button type="button" className={styles.later} onClick={() => setHidden(true)}>
             Più tardi
           </button>
         </div>

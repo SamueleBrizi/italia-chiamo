@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
-import { checkForUpdate, installUpdate, isAndroidApp, onNativeMessage, openExternal } from '../native/bridge';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { checkForUpdate, getVersionInfo, installUpdate, isAndroidApp, onNativeMessage, openExternal } from '../native/bridge';
+import { shouldInstallNow } from './autoUpdatePolicy';
 
 export type UpdateState =
   | { status: 'idle' }
@@ -10,43 +11,68 @@ export type UpdateState =
   | { status: 'up-to-date' };
 
 /**
- * Stato degli aggiornamenti dell'app Android.
- * - All'avvio e al ritorno nell'app l'APK controlla da solo se c'è una versione nuova.
- * - Se c'è, compare il banner "Aggiorna": un tocco scarica e applica l'aggiornamento.
- * - Solo se cambia la parte Android (raro) serve scaricare un nuovo APK.
+ * Aggiornamenti dell'app Android — AUTOMATICI.
+ * - L'APK controlla all'avvio e ogni volta che torni nell'app.
+ * - Se c'è una versione nuova della parte web, si scarica e si applica DA SOLA
+ *   (subito se l'app è appena stata aperta, altrimenti al prossimo ritorno: vedi autoUpdatePolicy).
+ * - Solo se cambia la parte Android serve un nuovo APK: allora compare il pulsante "Scarica".
  */
 export function useAppUpdate() {
   const [state, setState] = useState<UpdateState>({ status: 'idle' });
-  const [dismissed, setDismissed] = useState(false);
+  const lastForeground = useRef(Date.now());
+  const installing = useRef(false);
 
   useEffect(() => {
     if (!isAndroidApp()) return;
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      lastForeground.current = Date.now();
+      checkForUpdate(); // tornando nell'app si controlla (e si applica) subito
+    };
+    document.addEventListener('visibilitychange', onVisible);
+
     const off = onNativeMessage((m) => {
       if (m.type === 'update-available') {
         setState({ status: 'available', version: m.webVersion, notes: m.notes, needsNewApk: m.needsNewApk, apkUrl: m.apkUrl });
-        setDismissed(false);
+        // Aggiornamento automatico della parte web, senza chiedere nulla
+        // (anche quando serve un nuovo APK, la parte web nuova si installa comunque).
+        const webIsNewer = m.webVersion > (getVersionInfo()?.webVersion ?? 0);
+        if (webIsNewer && !installing.current && shouldInstallNow(Date.now(), lastForeground.current)) {
+          installing.current = true;
+          setState({ status: 'installing', percent: 0 });
+          installUpdate();
+        }
       } else if (m.type === 'update-progress') setState({ status: 'installing', percent: m.percent });
-      else if (m.type === 'update-error') setState({ status: 'error', message: m.message });
-      else if (m.type === 'up-to-date') setState({ status: 'up-to-date' });
+      else if (m.type === 'update-error') {
+        installing.current = false;
+        setState({ status: 'error', message: m.message });
+      } else if (m.type === 'up-to-date') setState({ status: 'up-to-date' });
     });
     checkForUpdate();
-    return off;
+    return () => {
+      off();
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, []);
 
+  /** Controllo manuale (Profilo → App): se trova un aggiornamento lo applica subito. */
   const check = useCallback(() => {
     if (!isAndroidApp()) return;
+    lastForeground.current = Date.now();
     setState({ status: 'checking' });
     checkForUpdate();
   }, []);
 
+  /** Usato solo quando serve un nuovo APK (o per forzare un aggiornamento in attesa). */
   const install = useCallback(() => {
     if (state.status !== 'available') return;
     if (state.needsNewApk) openExternal(state.apkUrl);
     else {
+      installing.current = true;
       setState({ status: 'installing', percent: 0 });
       installUpdate();
     }
   }, [state]);
 
-  return { state, check, install, dismissed, dismiss: () => setDismissed(true), isApp: isAndroidApp() };
+  return { state, check, install, isApp: isAndroidApp() };
 }
