@@ -8,3 +8,12 @@
   background: var(--c-paper);
   color: var(--c-green);
 }
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.wa {
+  background: #1a8f4c;
+  box-shadow: 0 8px 22px rgba(26, 143, 76, 0.28);
+}

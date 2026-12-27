@@ -10,6 +10,7 @@ import { LEVELS, progressToNext, quotaLabel } from '@/domain/levels';
 import { useAppState } from '@/state/AppState';
 import { BusinessLevel } from './BusinessLevel';
 import { LevelLadder } from './LevelLadder';
+import { ProgressCard } from '../progress/ProgressCard';
 import styles from './LevelScreen.module.css';
 
 /** Schermata 5 — Il tuo livello. */
@@ -34,6 +35,10 @@ export function LevelScreen() {
           <br />
           la tua voce conta sempre di più.
         </p>
+
+        <div className={styles.progress}>
+          <ProgressCard />
+        </div>
 
         <div className={styles.stats}>
           <div className={styles.stat}>

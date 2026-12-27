@@ -5,6 +5,8 @@ import { Toaster } from '@/components/ui/Toaster';
 import { ArchiveScreen } from '@/features/archive/ArchiveScreen';
 import { GenerationsScreen } from '@/features/generations/GenerationsScreen';
 import { BusinessArea } from '@/features/business/BusinessArea';
+import { OwnerScreen } from '@/features/owner/OwnerScreen';
+import { LegalScreen } from '@/features/legal/LegalScreen';
 import { BusinessRegisterScreen } from '@/features/business/register/BusinessRegisterScreen';
 import { HomeScreen } from '@/features/home/HomeScreen';
 import { LevelScreen } from '@/features/level/LevelScreen';
@@ -22,6 +24,8 @@ function CurrentScreen() {
   const { route } = useRouter();
   const { profile, sessionStarted } = useAppState();
 
+  // Privacy e termini si leggono anche prima di entrare.
+  if (route.name === 'privacy' || route.name === 'termini') return <LegalScreen doc={route.name} />;
   // La registrazione aziendale è raggiungibile dalla schermata iniziale, prima di entrare.
   if (route.name === 'registrazione-azienda') return <BusinessRegisterScreen />;
   // L'app si apre sempre sulla schermata iniziale (come nel progetto grafico).
@@ -34,6 +38,8 @@ function CurrentScreen() {
       return <ResultsScreen key={route.param} param={route.param ?? ''} />;
     case 'generazioni':
       return <GenerationsScreen />;
+    case 'proprietario':
+      return <OwnerScreen />;
     case 'azienda':
       return <BusinessArea key={route.param} param={route.param} />;
     case 'archivio':
@@ -54,7 +60,7 @@ function Shell() {
   const { ready, profile, sessionStarted } = useAppState();
   const { route } = useRouter();
   if (!ready) return null;
-  const fullscreen = !sessionStarted || !profile.onboarded || route.name === 'benvenuto' || route.name === 'registrazione-azienda' || route.name === 'domanda';
+  const fullscreen = !sessionStarted || !profile.onboarded || route.name === 'benvenuto' || route.name === 'registrazione-azienda' || route.name === 'domanda' || route.name === 'privacy' || route.name === 'termini';
   return (
     <>
       <OfflineBanner />

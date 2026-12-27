@@ -18,6 +18,10 @@ export interface DemoState {
   businessPolls: BusinessPoll[];
   /** Domande nate da proposte/sondaggi "pubblicati" con la redazione simulata. */
   published: Question[];
+  /** Condivisioni fatte (per punti, badge e metriche). */
+  shares: { at: string; questionId: string; channel: 'whatsapp' | 'altro' }[];
+  /** True dopo "Azzera voti demo": restano solo i voti veri. */
+  demoVotesCleared: boolean;
 }
 
 export const initialState = (): DemoState => ({
@@ -29,6 +33,8 @@ export const initialState = (): DemoState => ({
   proposals: [],
   businessPolls: [],
   published: [],
+  shares: [],
+  demoVotesCleared: false,
 });
 
 export const loadState = (): DemoState => ({ ...initialState(), ...readJSON<Partial<DemoState>>(KEY, {}) });

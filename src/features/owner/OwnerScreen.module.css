@@ -1,0 +1,12 @@
+.demo {
+  margin: var(--s-2) 0 var(--s-4);
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: #fffaf0;
+  border: 1px dashed #e2c67f;
+  font-size: var(--fs-xs);
+  color: #5f4a1a;
+}
+.panel {
+  margin-top: var(--s-4);
+}

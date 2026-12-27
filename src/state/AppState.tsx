@@ -30,6 +30,9 @@ interface AppStateValue {
    * la sessione "parte" quando l'utente sceglie come entrare. Non viene salvata.
    */
   sessionStarted: boolean;
+  /** Cambia quando c'è nuova attività (es. una condivisione): serve a ricalcolare punti e badge. */
+  activityTick: number;
+  bumpActivity: () => void;
   startSession: () => void;
   endSession: () => void;
   updateProfile: (patch: Partial<Profile>) => Promise<void>;
@@ -49,6 +52,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [online, setOnline] = useState(typeof navigator === 'undefined' ? true : navigator.onLine);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [sessionStarted, setSessionStarted] = useState(false);
+  const [activityTick, setActivityTick] = useState(0);
+  const bumpActivity = useCallback(() => setActivityTick((t) => t + 1), []);
   const startSession = useCallback(() => setSessionStarted(true), []);
   const endSession = useCallback(() => setSessionStarted(false), []);
   const toastId = useRef(0);
@@ -111,7 +116,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider
-      value={{ ready, profile, account, isBusiness: account.type === 'azienda', refreshAccount, participation, todayKey, online, sessionStarted, startSession, endSession, updateProfile, refreshParticipation, toast, toasts }}
+      value={{ ready, profile, account, isBusiness: account.type === 'azienda', refreshAccount, participation, todayKey, online, sessionStarted, activityTick, bumpActivity, startSession, endSession, updateProfile, refreshParticipation, toast, toasts }}
     >
       {children}
     </Ctx.Provider>

@@ -13,8 +13,14 @@ export const APP_CONFIG = {
   /** Fuso orario del calendario editoriale. */
   timeZone: 'Europe/Rome',
 
-  /** Domande pubblicate ogni giorno (da 1 a 5). La home e la navigazione si adattano. */
-  questionsPerDay: 5,
+  /** Domande del giorno (piano di lancio: 1). La home si adatta fino a 5. */
+  questionsPerDay: 1,
+
+  /**
+   * Sondaggi aziendali mostrati ogni giorno nella sezione separata "Sondaggi delle aziende".
+   * (Ogni azienda può inviarne al massimo 3 al giorno: vedi config/business.ts.)
+   */
+  sponsoredPerDay: 2,
 
   /** Lunghezza massima consigliata del testo di una domanda proposta. */
   maxQuestionLength: 120,
@@ -26,6 +32,12 @@ export const APP_CONFIG = {
    * (regione o fascia d'età). Sotto soglia mostriamo "Pochi partecipanti".
    */
   minGroupSize: 30,
+
+  /**
+   * Indirizzo pubblico dell'app, usato nei messaggi di condivisione e nelle anteprime social.
+   * Da aggiornare quando sarà scelto il dominio definitivo.
+   */
+  publicUrl: 'https://italiachiamo.netlify.app',
 
   /** Età minima per partecipare al primo lancio. */
   minimumAge: 18,

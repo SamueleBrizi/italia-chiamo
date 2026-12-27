@@ -42,8 +42,9 @@ describe('DemoRepository — regole di voto', () => {
     expect(items).toHaveLength(5);
     expect(await code(repo.castVote(items[0].id, items[0].options[0].id))).toBe('QUESTION_CLOSED');
     expect(await code(repo.getResults(items[0].id))).toBe('OK');
-    const ids = new Set((await repo.getArchive({}, 0, 100)).items.map((q) => q.text));
-    expect(ids.size).toBe(35); // 7 giorni × 5 domande, nessuna ripetizione
+    const all = (await repo.getArchive({}, 0, 200)).items;
+    const daily = new Set(all.filter((q) => q.kind !== 'sponsorizzata').map((q) => q.text));
+    expect(daily.size).toBe(35); // 35 giorni passati, una domanda al giorno, nessuna ripetizione
   });
 
   it('quote delle proposte per livello', async () => {

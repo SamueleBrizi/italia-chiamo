@@ -20,15 +20,17 @@ import { APP_CONFIG } from '@/config/appConfig';
 import { BUSINESS_CONFIG } from '@/config/business';
 import type { BusinessRegistrationDraft } from '@/domain/accounts';
 import type { BusinessPollDraft } from '@/domain/businessPolls';
+import type { ActivityStats } from '@/domain/gamification';
 import { dayKeyOf, shiftDayKey } from '@/domain/dates';
 import { levelForDays } from '@/domain/levels';
 import { validateProposal, type ProposalDraft } from '@/domain/proposals';
 import { DomainError, type ArchiveFilter, type Participation, type Profile, type Proposal, type Question, type QuestionResults, type VoteReceipt } from '@/domain/types';
-import type { Repository } from '../repository';
+import type { ModerationTarget, Repository } from '../repository';
 import { businessRemaining, registerBusiness, submitBusinessPoll } from './businessStore';
 import { advanceAll } from './moderation';
+import { moderate, ownerMetrics, pendingReview, resetDemoVotes } from './owner';
 import { buildResults } from './results';
-import { archiveQuestions, questionsForDay } from './seed';
+import { archiveQuestions, questionsForDay, sponsoredForDay } from './seed';
 import { clearState, latency, loadState, saveState } from './state';
 
 export class DemoRepository implements Repository {
@@ -41,19 +43,24 @@ export class DemoRepository implements Repository {
   /** Archivio: domande pubblicate da proposte/aziende + domande dimostrative. */
   private archive(): Question[] {
     const today = this.today();
-    return [...loadState().published, ...archiveQuestions(today, APP_CONFIG.questionsPerDay)];
+    return [...loadState().published, ...archiveQuestions(today, APP_CONFIG.questionsPerDay, APP_CONFIG.sponsoredPerDay)];
   }
 
   private allQuestions(): Question[] {
     const today = this.today();
-    return [...questionsForDay(today, today, APP_CONFIG.questionsPerDay), ...this.archive()];
+    return [...questionsForDay(today, APP_CONFIG.questionsPerDay), ...sponsoredForDay(today, APP_CONFIG.sponsoredPerDay), ...this.archive()];
   }
 
   /* ---------------- Domande e voti ---------------- */
 
   async getTodayQuestions(dayKey: string): Promise<Question[]> {
     await latency();
-    return questionsForDay(dayKey, this.today(), APP_CONFIG.questionsPerDay);
+    return questionsForDay(dayKey, APP_CONFIG.questionsPerDay);
+  }
+
+  async getTodaySponsored(dayKey: string): Promise<Question[]> {
+    await latency();
+    return sponsoredForDay(dayKey, APP_CONFIG.sponsoredPerDay);
   }
 
   async getQuestion(id: string): Promise<Question | null> {
@@ -111,7 +118,7 @@ export class DemoRepository implements Repository {
     const isToday = q.dayKey === this.today();
     // I risultati di oggi si vedono dopo il voto; le aziende (che non votano) li vedono comunque.
     if (isToday && !mine && s.account.type !== 'azienda') throw new DomainError('NOT_ALLOWED', 'Rispondi per scoprire i risultati.');
-    return buildResults(q, isToday, mine, s.profile);
+    return buildResults(q, isToday, mine, s.profile, s.demoVotesCleared);
   }
 
   /* ---------------- Profilo e livelli ---------------- */
@@ -135,6 +142,28 @@ export class DemoRepository implements Repository {
       answers: Object.keys(s.votes).length + s.simulatedDays * 3,
       lastDayKey: sorted[sorted.length - 1],
     };
+  }
+
+  /* ---------------- Serie, punti e condivisioni ---------------- */
+
+  async getActivityStats(): Promise<ActivityStats> {
+    const s = loadState();
+    const all = this.allQuestions();
+    const kindOf = (id: string) => all.find((q) => q.id === id)?.kind;
+    const votes = Object.values(s.votes);
+    return {
+      voteDays: [...new Set(votes.map((v) => dayKeyOf(new Date(v.castAt))))].sort(),
+      answers: votes.length,
+      shares: s.shares.length,
+      generationsAnswers: votes.filter((v) => kindOf(v.questionId) === 'generazioni').length,
+      profileComplete: !!(s.profile.region && s.profile.ageBand),
+    };
+  }
+
+  async recordShare(questionId: string, channel: 'whatsapp' | 'altro') {
+    const s = loadState();
+    s.shares.push({ at: new Date().toISOString(), questionId, channel });
+    saveState(s);
   }
 
   /* ---------------- Proposte dei cittadini ---------------- */
@@ -215,7 +244,34 @@ export class DemoRepository implements Repository {
     if (!poll) throw new DomainError('QUESTION_NOT_FOUND', 'Sondaggio non trovato.');
     const question = s.published.find((q) => q.id === `pub-${pollId}`);
     if (!question) throw new DomainError('NOT_ALLOWED', 'Il report è disponibile dopo la pubblicazione del sondaggio.');
-    return { poll, question, results: buildResults(question, false, undefined, s.profile) };
+    return { poll, question, results: buildResults(question, false, undefined, s.profile, s.demoVotesCleared) };
+  }
+
+  /* ---------------- Area proprietario ---------------- */
+
+  async getOwnerMetrics() {
+    await latency(200);
+    return ownerMetrics(loadState());
+  }
+
+  async getPendingReview() {
+    await latency(150);
+    return pendingReview(loadState());
+  }
+
+  async moderate(item: ModerationTarget, action: 'approva' | 'rifiuta') {
+    await latency(200);
+    const s = loadState();
+    moderate(s, item, action);
+    saveState(s);
+  }
+
+  async resetDemoVotes() {
+    await latency(300);
+    const s = loadState();
+    const n = resetDemoVotes(s);
+    saveState(s);
+    return n;
   }
 
   async resetLocalData() {

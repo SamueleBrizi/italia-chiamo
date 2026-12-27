@@ -44,6 +44,9 @@ export function WelcomeScreen() {
         <button type="button" className={styles.guest} onClick={enterAsGuest}>
           {profile.onboarded ? 'Continua come ospite' : 'Prova senza account'}
         </button>
+        <p className={styles.legal}>
+          <button type="button" onClick={() => go({ name: 'privacy' })}>Privacy</button> · <button type="button" onClick={() => go({ name: 'termini' })}>Termini</button>
+        </p>
       </div>
 
       <AuthSheet mode={sheet} onClose={() => setSheet(null)} />

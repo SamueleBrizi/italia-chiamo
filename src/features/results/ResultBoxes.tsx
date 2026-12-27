@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Illustration } from '@/components/illustrations/Illustration';
 import { Icon } from '@/components/ui/Icon';
-import { formatCount, toPercentages } from '@/domain/results';
+import { toPercentages, votesLabel } from '@/domain/results';
 import type { AnswerOption } from '@/domain/types';
 import styles from './ResultBoxes.module.css';
 
@@ -38,7 +38,7 @@ export function ResultBoxes({ options, counts, mineIndex }: { options: [AnswerOp
             {shown[i]}%
             {winner === i && <Icon name="checkCircle" size={24} strokeWidth={2.4} className={styles.win} />}
           </span>
-          <span className={styles.count}>{formatCount(counts[i])} voti</span>
+          <span className={styles.count}>{votesLabel(counts[i])}</span>
           {mineIndex === i && (
             <span className={styles.mine}>
               <Icon name="check" size={13} strokeWidth={3} /> La tua risposta

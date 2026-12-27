@@ -23,8 +23,8 @@ export function QuestionRow({ q, index, vote }: { q: Question; index: number; vo
       </span>
       <span className={styles.body}>
         <span className={styles.label} style={{ color }}>
-          {label}
-          {q.kind === 'sponsorizzata' && q.sponsor && <span className={styles.ad}>Pubblicità · {q.sponsor.name}</span>}
+          {q.kind === 'sponsorizzata' && q.sponsor ? q.sponsor.name : label}
+          {q.kind === 'sponsorizzata' && <span className={styles.ad}>Pubblicità</span>}
         </span>
         <span className={styles.text}>{q.text}</span>
         <OriginBadge q={q} compact />

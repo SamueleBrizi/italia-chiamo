@@ -121,3 +121,6 @@
   font-size: var(--fs-sm);
   color: var(--c-ink-2);
 }
+.progress {
+  margin-bottom: var(--s-4);
+}

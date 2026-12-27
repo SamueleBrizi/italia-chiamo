@@ -1,0 +1,42 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2);
+}
+.status {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}
+.meta {
+  font-size: var(--fs-xs);
+  color: var(--c-ink-2);
+  overflow-wrap: anywhere;
+}
+.check {
+  font-size: var(--fs-xs);
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--c-gold-soft);
+  color: #6b4d0e;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--s-2);
+  margin-top: 4px;
+}
+.actions button {
+  padding: 0 var(--s-3);
+  font-size: var(--fs-sm);
+}

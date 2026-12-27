@@ -8,6 +8,9 @@ import type {
   VoteReceipt,
 } from '@/domain/types';
 import type { ProposalDraft } from '@/domain/proposals';
+import type { ActivityStats } from '@/domain/gamification';
+import type { OwnerMetrics } from '@/domain/metrics';
+import type { BusinessProfile } from '@/domain/accounts';
 import type { Account, BusinessRegistrationDraft } from '@/domain/accounts';
 import type { BusinessPoll, BusinessPollDraft } from '@/domain/businessPolls';
 
@@ -23,11 +26,22 @@ import type { BusinessPoll, BusinessPollDraft } from '@/domain/businessPolls';
  * - getResults di una domanda aperta è consentito solo a chi ha già votato.
  * - Le giornate di partecipazione e i livelli si calcolano lato "server".
  */
+export type ModerationTarget = { type: 'azienda' } | { type: 'sondaggio'; id: string } | { type: 'proposta'; id: string };
+
+export interface PendingReview {
+  businesses: BusinessProfile[];
+  polls: (BusinessPoll & { companyName: string })[];
+  proposals: Proposal[];
+}
+
 export interface Repository {
   /** 'demo' | 'supabase' — l'interfaccia mostra un'etichetta quando è 'demo'. */
   readonly mode: 'demo' | 'supabase';
 
+  /** La domanda (o le domande) del giorno. */
   getTodayQuestions(dayKey: string): Promise<Question[]>;
+  /** Sondaggi aziendali del giorno: sezione separata, sempre etichettati «Pubblicità». */
+  getTodaySponsored(dayKey: string): Promise<Question[]>;
   getQuestion(id: string): Promise<Question | null>;
   getArchive(filter: ArchiveFilter, page: number, pageSize: number): Promise<{ items: Question[]; hasMore: boolean }>;
 
@@ -45,6 +59,13 @@ export interface Repository {
   getRemainingProposals(): Promise<number>;
   submitProposal(draft: ProposalDraft): Promise<Proposal>;
 
+  /* ---------------- Serie, punti e condivisioni ---------------- */
+
+  /** Dati di partecipazione per serie, punti e badge (domain/gamification.ts). */
+  getActivityStats(): Promise<ActivityStats>;
+  /** Registra una condivisione (solo il fatto, nessun dato del destinatario). */
+  recordShare(questionId: string, channel: 'whatsapp' | 'altro'): Promise<void>;
+
   /* ---------------- Account e aziende ---------------- */
 
   getAccount(): Promise<Account>;
@@ -56,6 +77,15 @@ export interface Repository {
   submitBusinessPoll(draft: BusinessPollDraft): Promise<BusinessPoll>;
   /** Report aggregato di un sondaggio pubblicato dell'azienda. */
   getBusinessPollReport(pollId: string): Promise<{ poll: BusinessPoll; question: Question; results: QuestionResults }>;
+
+  /* ---------------- Area proprietario (solo amministratore) ---------------- */
+
+  getOwnerMetrics(): Promise<OwnerMetrics>;
+  /** Contenuti in attesa: aziende da verificare, sondaggi aziendali e proposte da approvare. */
+  getPendingReview(): Promise<PendingReview>;
+  moderate(item: ModerationTarget, action: 'approva' | 'rifiuta'): Promise<void>;
+  /** Cancella TUTTI i voti dimostrativi (da fare al lancio pubblico). Restituisce quanti ne ha cancellati. */
+  resetDemoVotes(): Promise<number>;
 
   /** Cancella i dati locali (solo dispositivo). */
   resetLocalData(): Promise<void>;

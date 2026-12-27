@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/Icon';
 import { repository } from '@/data';
 import { formatShortDate } from '@/domain/dates';
 import { questionLabel } from '@/domain/kinds';
-import { formatCount, toPercentages } from '@/domain/results';
+import { toPercentages, votesLabel } from '@/domain/results';
 import type { Question } from '@/domain/types';
 import { useAsync } from '@/state/useAsync';
 import { OriginBadge } from '../shared/OriginBadge';
@@ -56,7 +56,7 @@ export function ArchiveItem({ q, isToday }: { q: Question; isToday?: boolean }) 
             </span>
           </div>
           <span className={styles.foot}>
-            {formatCount(r.total)} voti{res.data?.vote ? ' · hai partecipato' : ''}
+            {votesLabel(r.total)}{res.data?.vote ? ' · hai partecipato' : ''}
             <Icon name="forward" size={16} />
           </span>
         </div>

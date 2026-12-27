@@ -7,11 +7,13 @@ import { AGE_BANDS, REGIONS, type AgeBand, type RegionCode } from '@/config/geog
 import { useAppState } from '@/state/AppState';
 import { AccountCard } from './AccountCard';
 import { AppVersionCard } from '@/app/updates/AppVersionCard';
+import { useRouter } from '@/app/router';
 import { DemoTools } from './DemoTools';
 import styles from './ProfileScreen.module.css';
 
 export function ProfileScreen() {
   const { profile, updateProfile, toast } = useAppState();
+  const { go } = useRouter();
 
   const setRegion = async (v: string) => {
     await updateProfile({ region: (v || undefined) as RegionCode | undefined });
@@ -91,6 +93,22 @@ export function ProfileScreen() {
 
       <Section title="App">
         <AppVersionCard />
+        <div className={styles.links}>
+          <button type="button" onClick={() => go({ name: 'privacy' })}>Privacy</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" onClick={() => go({ name: 'termini' })}>Termini d’uso</button>
+        </div>
+      </Section>
+
+      <Section title="Proprietario">
+        <button type="button" className={styles.owner} onClick={() => go({ name: 'proprietario' })}>
+          <Icon name="chart" size={22} />
+          <span>
+            <b>Area proprietario</b>
+            <small>Metriche, approvazioni, azzeramento voti demo</small>
+          </span>
+          <Icon name="forward" size={18} />
+        </button>
       </Section>
     </Screen>
     </>

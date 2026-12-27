@@ -32,6 +32,9 @@ export function applyThreshold(
   );
 }
 
+/** "1 voto", "12 voti" */
+export const votesLabel = (n: number) => `${formatCount(n)} ${n === 1 ? 'voto' : 'voti'}`;
+
 /** Formattazione italiana dei numeri: 12.480 */
 export const formatCount = (n: number) => new Intl.NumberFormat('it-IT').format(n);
 

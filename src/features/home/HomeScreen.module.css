@@ -47,3 +47,6 @@
 .demo {
   margin-top: var(--s-6);
 }
+.streak {
+  margin-bottom: var(--s-4);
+}

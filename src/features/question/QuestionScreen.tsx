@@ -29,8 +29,13 @@ export function QuestionScreen({ id }: { id: string }) {
   const [sending, setSending] = useState(false);
 
   const data = useAsync(async () => {
-    const [q, vote, today] = await Promise.all([repository.getQuestion(id), repository.getMyVote(id), repository.getTodayQuestions(todayKey)]);
-    return { q, vote, today };
+    const [q, vote, today, sponsored] = await Promise.all([
+      repository.getQuestion(id),
+      repository.getMyVote(id),
+      repository.getTodayQuestions(todayKey),
+      repository.getTodaySponsored(todayKey),
+    ]);
+    return { q, vote, today, sponsored };
   }, [id, todayKey]);
 
   // Già votata o chiusa → si va direttamente ai risultati.
@@ -96,13 +101,15 @@ export function QuestionScreen({ id }: { id: string }) {
   };
 
   const skip = () => {
-    const next = today.slice(index + 1)[0];
+    const next = index >= 0 ? today.slice(index + 1)[0] : undefined;
     go(next ? { name: 'domanda', param: next.id } : { name: 'oggi' });
   };
+  const subtitle =
+    q.kind === 'sponsorizzata' ? 'Sondaggio aziendale' : index >= 0 ? (today.length > 1 ? `Domanda ${index + 1} di ${today.length}` : 'Domanda di oggi') : undefined;
 
   return (
     <>
-      <AppHeader backTo={{ name: 'oggi' }} subtitle={index >= 0 ? `Domanda ${index + 1} di ${today.length}` : undefined} />
+      <AppHeader backTo={{ name: 'oggi' }} subtitle={subtitle} />
       <Screen withNav={false} className={styles.screen}>
         {q.kind === 'sponsorizzata' && q.sponsor ? (
           <SponsorBanner sponsor={q.sponsor} />

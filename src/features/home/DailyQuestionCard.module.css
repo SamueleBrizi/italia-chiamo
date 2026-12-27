@@ -1,0 +1,85 @@
+.card {
+  border-radius: var(--r-xl);
+  background: var(--c-paper);
+  border: 1px solid var(--c-line);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+}
+.media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  height: 150px;
+  background: var(--c-white);
+  position: relative;
+}
+.media::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 5px;
+  background: linear-gradient(90deg, var(--c-green) 0 33.3%, #fff 33.3% 66.6%, var(--c-red) 66.6%);
+}
+.half {
+  position: relative;
+  overflow: hidden;
+}
+.vs {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  font-weight: 800;
+  font-size: var(--fs-xs);
+  color: var(--c-ink);
+}
+.mine .vs {
+  background: var(--c-green);
+  color: #fff;
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-5) var(--s-5);
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--c-green-soft);
+  color: var(--c-green-dark);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.text {
+  font-size: clamp(1.35rem, 5.8vw, 1.65rem);
+  line-height: 1.22;
+}
+.opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--c-ink-2);
+}
+.opts i {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--c-muted);
+}

@@ -4,7 +4,7 @@ import { Icon } from '@/components/ui/Icon';
 import styles from './GenerationsPromo.module.css';
 
 /** Accesso alla rubrica speciale "Le generazioni si chiamano". */
-export function GenerationsPromo({ questionText }: { questionText?: string }) {
+export function GenerationsPromo({ questionText }: { questionText?: string } = {}) {
   const { go } = useRouter();
   return (
     <button type="button" className={styles.card} onClick={() => go({ name: 'generazioni' })}>

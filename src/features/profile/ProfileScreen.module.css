@@ -97,3 +97,45 @@
   font-size: var(--fs-xs);
   color: var(--c-muted);
 }
+.links {
+  display: flex;
+  justify-content: center;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+  font-size: var(--fs-sm);
+  color: var(--c-muted);
+}
+.links button {
+  min-height: 40px;
+  border: 0;
+  background: none;
+  color: var(--c-green-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.owner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-line);
+  background: var(--c-paper);
+  box-shadow: var(--shadow-1);
+  text-align: left;
+  color: var(--c-ink);
+}
+.owner > svg:first-child {
+  color: var(--c-green);
+}
+.owner span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.owner small {
+  font-size: var(--fs-xs);
+  color: var(--c-muted);
+}

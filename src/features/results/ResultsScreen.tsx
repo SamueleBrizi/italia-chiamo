@@ -22,6 +22,7 @@ import { BrandInsights } from './BrandInsights';
 import { GenerationsChart } from './GenerationsChart';
 import { ResultBoxes } from './ResultBoxes';
 import { ResultsHeader } from './ResultsHeader';
+import { CompareCard } from './CompareCard';
 import { ShareButton } from './ShareButton';
 import styles from './ResultsScreen.module.css';
 
@@ -51,7 +52,7 @@ export function ResultsScreen({ param }: { param: string }) {
   }, [id]);
 
   const next = useAsync(async () => {
-    const qs = await repository.getTodayQuestions(todayKey);
+    const qs = [...(await repository.getTodayQuestions(todayKey)), ...(await repository.getTodaySponsored(todayKey))];
     const votes = await repository.getMyVotes(qs.map((q) => q.id));
     return qs.find((q) => !votes[q.id] && q.id !== id) ?? null;
   }, [todayKey, id]);
@@ -112,7 +113,7 @@ export function ResultsScreen({ param }: { param: string }) {
   }
 
   const pct = toPercentages(results.counts);
-  const share = <ShareButton compact text={q.text} labels={labels} pct={pct} mine={mineIndex !== undefined ? labels[mineIndex] : undefined} />;
+  const share = <ShareButton compact questionId={q.id} text={q.text} labels={labels} pct={pct} mine={mineIndex !== undefined ? labels[mineIndex] : undefined} />;
   const enoughForGroups = results.total >= APP_CONFIG.minGroupSize;
   const insights = brand ? computeInsights(results, labels) : [];
 
@@ -142,6 +143,7 @@ export function ResultsScreen({ param }: { param: string }) {
                 {mineIndex === undefined && !isOpen && <span> · non hai partecipato</span>}
               </p>
               {brand && <BrandInsights items={insights} />}
+              {enoughForGroups && <CompareCard results={results} labels={labels} mineIndex={mineIndex} profile={profile} />}
               {enoughForGroups && (
                 <Card>
                   <h3 className={styles.cardTitle}>Come hanno risposto le generazioni?</h3>
@@ -195,7 +197,7 @@ export function ResultsScreen({ param }: { param: string }) {
               Prossima domanda
             </Button>
           )}
-          <ShareButton text={q.text} labels={labels} pct={pct} mine={mineIndex !== undefined ? labels[mineIndex] : undefined} />
+          <ShareButton questionId={q.id} text={q.text} labels={labels} pct={pct} mine={mineIndex !== undefined ? labels[mineIndex] : undefined} />
           <Button variant="ghost" block onClick={() => go({ name: isOpen ? 'oggi' : 'archivio' })}>
             {isOpen ? 'Torna alle domande di oggi' : 'Torna all’archivio'}
           </Button>

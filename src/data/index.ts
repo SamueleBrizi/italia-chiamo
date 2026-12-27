@@ -1,5 +1,6 @@
 import { DATA_SOURCE } from '@/config/appConfig';
 import type { Repository } from './repository';
+export type { ModerationTarget, PendingReview } from './repository';
 import { DemoRepository } from './demo/demoRepository';
 
 /**

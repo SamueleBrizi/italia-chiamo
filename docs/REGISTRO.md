@@ -60,6 +60,23 @@ negli insight brand solo frasi calcolate dai numeri, nessuna affermazione invent
 
 Dettagli in `docs/AZIENDE.md`.
 
+## Versione 1.1 — Piano di lancio concordato con Sandrex (27/12/2026)
+
+Salvataggio d'emergenza della versione precedente: ramo `salvataggio-emergenza` su GitHub.
+
+| Funzionalità | Stato | Verifica |
+|---|---|---|
+| Una domanda al giorno, 36 in rotazione (`src/data/demo/seed/dailyPool.ts`) | ✅ | test |
+| Sondaggi aziendali in una sezione separata, sempre «Pubblicità» | ✅ | test + screenshot |
+| Serie di giorni, punti e badge (`src/domain/gamification.ts`) | ✅ | 6 test |
+| Confronto «tua regione / tua generazione vs Italia» | ✅ | test + screenshot |
+| Condivisione WhatsApp con testo pronto (nessun dato personale) | ✅ | test |
+| Area proprietario: metriche, approvazioni, azzeramento voti demo | ✅ demo · SQL pronto | test demo + test SQL |
+| Privacy e termini in italiano semplice (da completare: titolare ed email) | ✅ | screenshot |
+| Anteprime social (Open Graph) e immagine 1200×630 | ✅ | — |
+| SQL 0003: condivisioni, metriche, azzeramento voti demo | ✅ | `supabase/tests/03_launch_test.sql` |
+| Correzione: «indietro» fino alla prima pagina non bloccava più la schermata | ✅ | test manuale |
+
 ## Fase 2 — MVP funzionante
 - ⬜ `SupabaseRepository` (voto reale, sessioni anonime, accesso email con link magico)
 - ⬜ Pubblicazione programmata (job pianificato che passa `programmata → pubblicata`)

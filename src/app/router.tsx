@@ -8,7 +8,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
-export const ROUTES = ['benvenuto', 'registrazione-azienda', 'oggi', 'domanda', 'risultati', 'archivio', 'generazioni', 'livello', 'proponi', 'profilo', 'azienda'] as const;
+export const ROUTES = ['benvenuto', 'registrazione-azienda', 'oggi', 'domanda', 'risultati', 'archivio', 'generazioni', 'livello', 'proponi', 'profilo', 'azienda', 'proprietario', 'privacy', 'termini'] as const;
 export type RouteName = (typeof ROUTES)[number];
 
 export interface Route {
@@ -45,8 +45,8 @@ export function RouterProvider({ initial, children }: { initial: Route; children
 
   useEffect(() => {
     const onHash = () => {
-      const r = parseHash(window.location.hash);
-      if (r) setRoute(r);
+      // Hash vuoto (es. "indietro" fino alla prima pagina) = schermata iniziale
+      setRoute(parseHash(window.location.hash) ?? initial);
     };
     const onPop = () => {
       depth.current = Math.max(0, depth.current - 1);
