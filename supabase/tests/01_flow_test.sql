@@ -2,7 +2,7 @@
 \set ON_ERROR_STOP on
 insert into auth.users values ('00000000-0000-0000-0000-00000000000a'), ('00000000-0000-0000-0000-00000000000b'), ('00000000-0000-0000-0000-0000000000ad');
 insert into admin_users values ('00000000-0000-0000-0000-0000000000ad');
-insert into profiles (id, region_code, age_band, adult_confirmed) values ('00000000-0000-0000-0000-00000000000a', 'LOM', '30-44', true);
+insert into profiles (id, region_code, age_band, adult_confirmed) values ('00000000-0000-0000-0000-00000000000a', 'LOM', '30-44', true) on conflict (id) do update set region_code = excluded.region_code, age_band = excluded.age_band, adult_confirmed = excluded.adult_confirmed;
 
 insert into questions (id, text, category_id, status, day_key, publish_at, closes_at)
 values ('11111111-1111-1111-1111-111111111111', 'Mare o montagna, quest''estate?', 'viaggi', 'pubblicata', rome_today(), now() - interval '1 hour', now() + interval '1 day');

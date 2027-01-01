@@ -36,6 +36,8 @@ interface AppStateValue {
   startSession: () => void;
   endSession: () => void;
   updateProfile: (patch: Partial<Profile>) => Promise<void>;
+  /** Ricarica profilo, partecipazione e account (dopo accesso, uscita o cambio account). */
+  reloadAll: () => Promise<void>;
   refreshParticipation: () => Promise<void>;
   toast: (text: string, tone?: Toast['tone']) => void;
   toasts: Toast[];
@@ -100,6 +102,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setProfile(await repository.updateProfile(patch));
   }, []);
 
+  const reloadAll = useCallback(async () => {
+    const [p, part, acc] = await Promise.all([repository.getProfile(), repository.getParticipation(), repository.getAccount()]);
+    setProfile(p);
+    setParticipation(part);
+    setAccount(acc);
+    setActivityTick((t) => t + 1);
+  }, []);
+
   const refreshAccount = useCallback(async () => {
     setAccount(await repository.getAccount());
   }, []);
@@ -116,7 +126,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider
-      value={{ ready, profile, account, isBusiness: account.type === 'azienda', refreshAccount, participation, todayKey, online, sessionStarted, activityTick, bumpActivity, startSession, endSession, updateProfile, refreshParticipation, toast, toasts }}
+      value={{ ready, profile, account, isBusiness: account.type === 'azienda', refreshAccount, reloadAll, participation, todayKey, online, sessionStarted, activityTick, bumpActivity, startSession, endSession, updateProfile, refreshParticipation, toast, toasts }}
     >
       {children}
     </Ctx.Provider>

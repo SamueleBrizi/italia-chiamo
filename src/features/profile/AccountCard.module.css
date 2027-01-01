@@ -27,3 +27,29 @@
   color: var(--c-muted);
   text-align: center;
 }
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+}
+.avatarOn {
+  background: var(--c-green);
+  color: #fff;
+  font-weight: 800;
+  font-size: var(--fs-xl);
+}
+.who {
+  min-width: 0;
+}
+.who p {
+  overflow-wrap: anywhere;
+}
+.danger {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--c-red-soft);
+  font-size: var(--fs-sm);
+}

@@ -10,9 +10,11 @@ import { BUSINESS_CONFIG, SECTORS } from '@/config/business';
 import { repository } from '@/data';
 import { validateBusinessRegistration, type BusinessRegistrationDraft } from '@/domain/accounts';
 import { formatEuro } from '@/domain/billing';
-import { DomainError } from '@/domain/types';
 import { checkItalianVat } from '@/domain/vat';
 import { useAppState } from '@/state/AppState';
+import { useAuth } from '@/state/AuthContext';
+import { passwordError } from '@/auth/validation';
+import { PasswordField } from '@/features/auth/PasswordField';
 import ui from '../shared/ui.module.css';
 import { VerificationSteps } from './VerificationSteps';
 import styles from './BusinessRegisterScreen.module.css';
@@ -38,6 +40,9 @@ export function BusinessRegisterScreen() {
   const [d, setD] = useState<BusinessRegistrationDraft>(EMPTY);
   const [touched, setTouched] = useState(false);
   const [sending, setSending] = useState(false);
+  const { user, signUp } = useAuth();
+  const [password, setPassword] = useState('');
+  const pwError = user ? null : passwordError(password);
 
   const vat = useMemo(() => checkItalianVat(d.vatNumber), [d.vatNumber]);
   const errors = validateBusinessRegistration(d, vat.ok ? undefined : vat.reason);
@@ -47,12 +52,22 @@ export function BusinessRegisterScreen() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setTouched(true);
-    if (Object.keys(errors).length) {
+    if (Object.keys(errors).length || pwError) {
       toast('Controlla i campi evidenziati.', 'error');
       return;
     }
     setSending(true);
     try {
+      // 1) account di accesso dell'azienda (email del referente), se non sei già dentro
+      if (!user) {
+        const r = await signUp({ email: d.email, password, name: d.contactName });
+        if (r.needsEmailConfirmation) {
+          toast('Ti abbiamo inviato un’email: conferma l’account, accedi e completa la registrazione dell’azienda.', 'info');
+          setSending(false);
+          return;
+        }
+      }
+      // 2) dati dell'azienda, in verifica
       await repository.registerBusiness(d);
       await updateProfile({ adultConfirmed: true, onboarded: true });
       await refreshAccount();
@@ -60,7 +75,7 @@ export function BusinessRegisterScreen() {
       toast('Registrazione inviata: verifica in corso.', 'success');
       go({ name: 'azienda' }, { replace: true });
     } catch (err) {
-      toast(err instanceof DomainError ? err.message : 'Registrazione non riuscita. Riprova.', 'error');
+      toast(err instanceof Error && err.message ? err.message : 'Registrazione non riuscita. Riprova.', 'error');
       setSending(false);
     }
   };
@@ -139,6 +154,11 @@ export function BusinessRegisterScreen() {
             </div>
           </div>
           <p className={ui.help}>Un’email con il dominio del sito aziendale velocizza la verifica.</p>
+          {user ? (
+            <p className={ui.help}>Userai il tuo account attuale ({user.email}) per accedere all’area aziendale.</p>
+          ) : (
+            <PasswordField label="Password per accedere (almeno 8 caratteri, lettere e numeri)" value={password} onChange={setPassword} autoComplete="new-password" showStrength error={touched ? (pwError ?? undefined) : undefined} />
+          )}
 
           <fieldset className={ui.field}>
             <legend>Colore del marchio</legend>

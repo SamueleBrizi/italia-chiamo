@@ -16,6 +16,7 @@ import { QuestionScreen } from '@/features/question/QuestionScreen';
 import { ResultsScreen } from '@/features/results/ResultsScreen';
 import { WelcomeScreen } from '@/features/welcome/WelcomeScreen';
 import { AppStateProvider, useAppState } from '@/state/AppState';
+import { AuthProvider } from '@/state/AuthContext';
 import { UpdateBanner } from '@/app/updates/UpdateBanner';
 import { UpdateProvider } from '@/app/updates/UpdateContext';
 
@@ -75,11 +76,13 @@ function Shell() {
 export default function App() {
   return (
     <AppStateProvider>
+      <AuthProvider>
       <UpdateProvider>
         <RouterProvider initial={{ name: 'oggi' }}>
           <Shell />
         </RouterProvider>
       </UpdateProvider>
+      </AuthProvider>
     </AppStateProvider>
   );
 }

@@ -26,6 +26,14 @@ e `src/app/native/` + `src/app/updates/` nella parte web.
 La chiave di firma (`android/app/italiachiamo.keystore`) è nel repository per permettere gli aggiornamenti sopra
 l'APK esistente; prima di pubblicare sul Play Store va sostituita con una chiave privata.
 
+## Accesso e registrazione
+
+- Codice in `src/auth/` (servizio) e `src/features/auth/` (schermate); stato in `src/state/AuthContext.tsx`.
+- **Senza chiavi Supabase** l'app usa la *modalità prova*: gli account sono salvati solo su quel telefono
+  (password cifrate con PBKDF2), nessuna email viene inviata.
+- **Con le chiavi** (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` nelle variabili di Netlify e nei *secrets* di GitHub)
+  si attiva l'accesso reale: email di conferma, password dimenticata via email, accesso da qualsiasi dispositivo.
+
 ## Provarla in locale
 
 ```bash

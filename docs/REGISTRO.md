@@ -77,6 +77,21 @@ Salvataggio d'emergenza della versione precedente: ramo `salvataggio-emergenza` 
 | SQL 0003: condivisioni, metriche, azzeramento voti demo | ✅ | `supabase/tests/03_launch_test.sql` |
 | Correzione: «indietro» fino alla prima pagina non bloccava più la schermata | ✅ | test manuale |
 
+## Versione 1.2 — Accesso e registrazione (01/01/2027)
+
+| Funzionalità | Stato | Verifica |
+|---|---|---|
+| Registrazione cittadino: nome facoltativo, email, password, 18+, privacy e termini | ✅ | test + screenshot |
+| Accesso, uscita, «Entra come …» nella schermata iniziale | ✅ | test + screenshot |
+| Password dimenticata (in prova: nuova password subito; con Supabase: email con link) | ✅ | test |
+| Blocco dopo 5 password sbagliate (1 minuto) | ✅ | test |
+| I voti e i progressi da ospite passano all'account alla registrazione | ✅ | test |
+| Ogni account ha i suoi voti e progressi sullo stesso telefono | ✅ | test |
+| Elimina account (i voti restano solo come numeri anonimi) | ✅ | test + test SQL |
+| Registrazione azienda con password di accesso | ✅ | test manuale |
+| Accesso reale via Supabase (`src/auth/supabaseAuth.ts`) | 🟡 pronto, si attiva con le chiavi | tipi controllati |
+| SQL 0004: profilo automatico, cancellazione account | ✅ | `supabase/tests/04_auth_test.sql` |
+
 ## Fase 2 — MVP funzionante
 - ⬜ `SupabaseRepository` (voto reale, sessioni anonime, accesso email con link magico)
 - ⬜ Pubblicazione programmata (job pianificato che passa `programmata → pubblicata`)

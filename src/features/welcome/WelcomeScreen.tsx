@@ -4,7 +4,8 @@ import { useAppState } from '@/state/AppState';
 import { ItalyScene } from '@/components/brand/ItalyScene';
 import { Logo } from '@/components/brand/Logo';
 import { Button } from '@/components/ui/Button';
-import { AuthSheet, type AuthMode } from './AuthSheet';
+import { AuthSheet, type AuthMode } from '@/features/auth/AuthSheet';
+import { useAuth } from '@/state/AuthContext';
 import styles from './WelcomeScreen.module.css';
 
 /** Schermata 1 — Benvenuto: paesaggio, logo, slogan, Accedi / Registrati. */
@@ -12,6 +13,12 @@ export function WelcomeScreen() {
   const [sheet, setSheet] = useState<AuthMode | null>(null);
   const { profile, startSession } = useAppState();
   const { route, go } = useRouter();
+  const { user, signOut } = useAuth();
+
+  const enter = () => {
+    startSession();
+    if (route.name === 'benvenuto') go({ name: 'oggi' }, { replace: true });
+  };
 
   // Chi ha già confermato la maggiore età entra subito come ospite; gli altri passano dal pannello.
   const enterAsGuest = () => {
@@ -34,16 +41,30 @@ export function WelcomeScreen() {
       </div>
 
       <div className={styles.bottom}>
-        <Button block className={styles.login} onClick={() => setSheet('accedi')}>
-          Accedi
-        </Button>
-        <Button block variant="secondary" className={styles.register} onClick={() => setSheet('registrati')}>
-          Registrati
-        </Button>
-        <p className={styles.free}>È gratuito, semplice e per tutti.</p>
-        <button type="button" className={styles.guest} onClick={enterAsGuest}>
-          {profile.onboarded ? 'Continua come ospite' : 'Prova senza account'}
-        </button>
+        {user ? (
+          <>
+            <Button block className={styles.login} onClick={enter}>
+              Entra come {user.name ?? user.email}
+            </Button>
+            <Button block variant="secondary" className={styles.register} onClick={() => signOut()}>
+              Esci o cambia account
+            </Button>
+            <p className={styles.free}>È gratuito, semplice e per tutti.</p>
+          </>
+        ) : (
+          <>
+            <Button block className={styles.login} onClick={() => setSheet('accedi')}>
+              Accedi
+            </Button>
+            <Button block variant="secondary" className={styles.register} onClick={() => setSheet('registrati')}>
+              Registrati
+            </Button>
+            <p className={styles.free}>È gratuito, semplice e per tutti.</p>
+            <button type="button" className={styles.guest} onClick={enterAsGuest}>
+              {profile.onboarded ? 'Continua come ospite' : 'Prova senza account'}
+            </button>
+          </>
+        )}
         <p className={styles.legal}>
           <button type="button" onClick={() => go({ name: 'privacy' })}>Privacy</button> · <button type="button" onClick={() => go({ name: 'termini' })}>Termini</button>
         </p>

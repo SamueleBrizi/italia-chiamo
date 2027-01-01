@@ -4,7 +4,29 @@ import type { BusinessPoll } from '@/domain/businessPolls';
 import type { Profile, Proposal, Question, VoteReceipt } from '@/domain/types';
 import { readJSON, removeKey, writeJSON } from './storage';
 
-const KEY = 'italia-chiamo:demo:v1';
+const GUEST_KEY = 'italia-chiamo:demo:v1';
+let activeUserId: string | null = null;
+
+/**
+ * Ogni account ha i suoi dati (voti, serie, profilo); l'ospite usa GUEST_KEY.
+ * Lo imposta il servizio di accesso (auth/demoAuth.ts) quando entri o esci.
+ */
+export function setActiveUser(userId: string | null) {
+  activeUserId = userId;
+}
+const key = () => (activeUserId ? `${GUEST_KEY}:u:${activeUserId}` : GUEST_KEY);
+
+/** Alla registrazione i progressi dell'ospite passano al nuovo account. */
+export function moveGuestDataTo(userId: string) {
+  const guest = readJSON<Partial<DemoState> | null>(GUEST_KEY, null);
+  if (guest) writeJSON(`${GUEST_KEY}:u:${userId}`, guest);
+  removeKey(GUEST_KEY);
+}
+
+/** Elimina tutti i dati di un account dal dispositivo. */
+export function deleteUserData(userId: string) {
+  removeKey(`${GUEST_KEY}:u:${userId}`);
+}
 
 export interface DemoState {
   profile: Profile;
@@ -37,9 +59,9 @@ export const initialState = (): DemoState => ({
   demoVotesCleared: false,
 });
 
-export const loadState = (): DemoState => ({ ...initialState(), ...readJSON<Partial<DemoState>>(KEY, {}) });
-export const saveState = (s: DemoState) => writeJSON(KEY, s);
-export const clearState = () => removeKey(KEY);
+export const loadState = (): DemoState => ({ ...initialState(), ...readJSON<Partial<DemoState>>(key(), {}) });
+export const saveState = (s: DemoState) => writeJSON(key(), s);
+export const clearState = () => removeKey(key());
 
 /** Piccolo ritardo per esercitare gli stati di caricamento come con una rete vera. */
 export const latency = (ms = 180) => new Promise((r) => setTimeout(r, ms));
